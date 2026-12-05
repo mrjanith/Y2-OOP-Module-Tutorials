@@ -13,6 +13,7 @@ public class ProductService {
     private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
 
+
     public List<Product> getAllProducts(){
         return products;
 
@@ -40,6 +41,19 @@ public class ProductService {
 
     public List<Product> findByName(String Name){
         return products.stream().filter(p -> p.getName().contains(Name)).toList();
+    }
+
+    public List<String> getAllSummaries(){
+        List<String> summaries = new ArrayList<>();
+
+        for (Product p: products){
+            summaries.add(p.getSummary());
+        }
+
+        return summaries;
+
+
+
     }
 
 

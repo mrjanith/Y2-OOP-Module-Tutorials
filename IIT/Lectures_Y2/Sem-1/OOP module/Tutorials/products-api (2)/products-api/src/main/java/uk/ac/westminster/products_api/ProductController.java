@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 
 @RestController
@@ -27,7 +28,7 @@ public class ProductController {
 
 
    @PostMapping("/product")
-    public Product addProducts(@RequestBody Product product){
+    public Product addProducts(@RequestBody DigitalProduct product){
        return productService.addProduct(product);
 
    }
@@ -40,6 +41,11 @@ public class ProductController {
     @GetMapping("/product/search")
     public List<Product> findByName(@RequestParam String Name){
        return productService.findByName(Name);
+    }
+
+    @GetMapping("/product/summary")
+    public List<String> getSummaries(){
+       return productService.getAllSummaries();
     }
 
 

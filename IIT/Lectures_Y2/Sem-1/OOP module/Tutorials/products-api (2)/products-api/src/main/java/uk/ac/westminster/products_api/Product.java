@@ -1,6 +1,6 @@
 package uk.ac.westminster.products_api;
 
-public class Product {
+public abstract class Product {
 
     private Long id;
     private String name;
@@ -39,6 +39,8 @@ public class Product {
     public String getName() {
         return name;
    }
+
+   public abstract String getSummary();
 
 
 
